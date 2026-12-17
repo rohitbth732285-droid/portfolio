@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROHIT KUMAR — Frontend Web Developer</title>
+  <meta name="description" content="Portfolio of Rohit Kumar — Frontend Web Developer from West Champaran, Bihar, India. Creating modern, responsive, and user-friendly websites." />
+  <meta property="og:title" content="ROHIT KUMAR — Frontend Web Developer" />
+  <meta property="og:description" content="Interactive Tech + Bento Grid Portfolio of Rohit Kumar (HTML, CSS, JavaScript, React.js, Node.js, MongoDB)." />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%2322d3ee' font-family='monospace' font-size='24' font-weight='bold'%3ERK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk + JetBrains Mono + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Tech Grid & Cursor Spotlight -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner container">
+      <a href="#top" class="brand" aria-label="Rohit Kumar Home">
+        <span class="brand-prompt">rohit@dev</span><span class="brand-colon">:~$</span>
+        <span class="brand-cursor" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn cmd-trigger" id="openCmdBtn" type="button" title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette">
+          <span class="mono">⌘K</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm" id="navCheckinBtn" type="button">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Say Hi
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#connect">Connect</a>
+      <button class="btn btn-primary" id="mobileCheckinBtn" type="button">👋 Visitor Check-In</button>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- HERO: BENTO IDENTITY + INTERACTIVE TERMINAL -->
+    <section class="hero-bento" aria-label="Introduction">
+      <!-- Left Identity Bento Card -->
+      <article class="bento-card hero-identity reveal">
+        <div class="hero-top-row">
+          <div class="photo-frame">
+            <img
+              id="profilePhoto"
+              src="assets/profile.jpg"
+              alt="Rohit Kumar — Frontend Web Developer"
+              loading="eager"
+              onerror="this.onerror=null;this.src='assets/avatar.svg';"
+            />
+            <span class="photo-ring" aria-hidden="true"></span>
+            <span class="status-badge">
+              <span class="pulse-dot"></span>
+              Open to Opportunities
+            </span>
+          </div>
+
+          <div class="hero-meta-pills">
+            <span class="meta-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              West Champaran, Bihar, India
+            </span>
+            <span class="meta-pill mono" id="istClock">IST --:--:--</span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow mono">&lt;hello world /&gt; I am</p>
+          <h1 class="hero-name">ROHIT KUMAR</h1>
+          <div class="role-line">
+            <span class="role-prefix mono">&gt;_</span>
+            <span id="typewriterRole" class="role-text">Frontend Web Developer</span>
+            <span class="type-caret" aria-hidden="true">|</span>
+          </div>
+          <p class="hero-bio">
+            I create modern, responsive and user-friendly websites. Passionate about clean interfaces, smooth interactions, and turning ideas into fast web experiences.
+          </p>
+        </div>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" id="heroCheckinBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Visitor Check-In
+          </button>
+          <a class="btn btn-secondary" id="heroGithubBtn" href="https://github.com/rohitbth732285-droid" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+          <button class="btn btn-ghost" id="copyEmailBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Email
+          </button>
+        </div>
+      </article>
+
+      <!-- Right Interactive Terminal Bento Card -->
+      <article class="bento-card terminal-card reveal" aria-label="Interactive Developer Terminal">
+        <div class="terminal-header">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title mono">rohit@portfolio: ~/profile (interactive)</span>
+          <span class="terminal-badge mono">bash</span>
+        </div>
+
+        <div class="terminal-quick-cmds" aria-label="Quick terminal commands">
+          <button class="cmd-chip mono" type="button" data-cmd="whoami">whoami</button>
+          <button class="cmd-chip mono" type="button" data-cmd="skills">skills</button>
+          <button class="cmd-chip mono" type="button" data-cmd="education">education</button>
+          <button class="cmd-chip mono" type="button" data-cmd="projects">projects</button>
+          <button class="cmd-chip mono" type="button" data-cmd="contact">contact</button>
+          <button class="cmd-chip mono" type="button" data-cmd="checkin">checkin</button>
+          <button class="cmd-chip mono" type="button" data-cmd="clear">clear</button>
+        </div>
+
+        <div class="terminal-body mono" id="terminalOutput" tabindex="0">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+          <label for="terminalInput" class="prompt-label mono">visitor@rohit:~$</label>
+          <input
+            id="terminalInput"
+            class="terminal-input mono"
+            type="text"
+            placeholder="Type 'help', 'whoami', 'skills', 'checkin'..."
+            aria-label="Terminal command input"
+          />
+          <button class="terminal-run-btn mono" type="submit">Run</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- ABOUT + EDUCATION + LIVE VISITOR HANDSHAKE BENTO -->
+    <section id="about" class="section">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker mono">01 // OVERVIEW</p>
+          <h2 class="section-title">About, Education &amp; Telemetry</h2>
+        </div>
+        <span class="section-hint mono">Bento Architecture</span>
+      </div>
+
+      <div class="bento-grid-3">
+        <!-- About Card -->
+        <article class="bento-card reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>About Me</h3>
+          <p class="card-text">
+            I create modern, responsive and user-friendly websites. Focused on clean semantic HTML, fluid CSS layouts, interactive JavaScript, and component-driven React interfaces — with growing experience in Node.js &amp; MongoDB.
+          </p>
+          <div class="mini-tags">
+            <span>Responsive UI</span>
+            <span>Clean Code</span>
+            <span>Fast UX</span>
+          </div>
+        </article>
+
+        <!-- Education Card -->
+        <article class="bento-card reveal">
+          <div class="card-icon card-icon-purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3>Education &amp; Experience</h3>
+          <div class="edu-block">
+            <p class="edu-degree">BCA – Graduation</p>
+            <p class="edu-school">Jagannath University, Jaipur, Rajasthan</p>
+          </div>
+          <div class="exp-badge-row">
+            <span class="exp-pill">Experience: Fresher</span>
+            <span class="exp-pill exp-pill-accent">Ready to Build</span>
+          </div>
+        </article>
+
+        <!-- Live Visitor Handshake / Telemetry Card -->
+        <article class="bento-card telemetry-card reveal">
+          <div class="telemetry-head">
+            <div class="card-icon card-icon-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span class="live-badge mono"><span class="pulse-dot"></span>LIVE SESSION</span>
+          </div>
+          <h3>Visitor Handshake</h3>
+          <div class="telemetry-readout mono" id="visitorReadout">
+            <div><span class="k">Location:</span> <span id="visLoc">Detecting city...</span></div>
+            <div><span class="k">Device:</span> <span id="visDev">Analyzing...</span></div>
+            <div><span class="k">Status:</span> <span id="visStatus">Guest (Unverified)</span></div>
+          </div>
+          <button class="btn btn-secondary btn-full" id="cardCheckinBtn" type="button">
+            👋 Tell Rohit Who You Are
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS BENTO -->
+    <section id="skills" class="section">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker mono">02 // TECH STACK</p>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filter skills">
+          <button class="filter-tab active" data-filter="all" type="button">All (7)</button>
+          <button class="filter-tab" data-filter="frontend" type="button">Frontend</button>
+          <button class="filter-tab" data-filter="backend" type="button">Backend &amp; DB</button>
+          <button class="filter-tab" data-filter="tools" type="button">Tools</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <article class="skill-card bento-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-badge mono">CORE</span>
+            <span class="skill-cat mono">Frontend</span>
+          </div>
+          <h4>HTML</h4>
+          <p>Semantic structure, SEO-ready markup &amp; accessible web foundations.</p>
+        </article>
+
+        <article class="skill-card bento-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-badge mono">CORE</span>
+            <span class="skill-cat mono">Frontend</span>
+          </div>
+          <h4>CSS</h4>
+          <p>Modern Flexbox, Bento Grids, responsive layouts &amp; fluid animations.</p>
+        </article>
+
+        <article class="skill-card bento-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-badge mono">ES6+</span>
+            <span class="skill-cat mono">Frontend</span>
+          </div>
+          <h4>JavaScript</h4>
+          <p>Interactive DOM logic, async APIs, dynamic UI &amp; client-side state.</p>
+        </article>
+
+        <article class="skill-card bento-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-badge mono">UI LIB</span>
+            <span class="skill-cat mono">Frontend</span>
+          </div>
+          <h4>React.js</h4>
+          <p>Reusable components, hooks, modern SPA patterns &amp; clean state flow.</p>
+        </article>
+
+        <article class="skill-card bento-card reveal" data-category="backend">
+          <div class="skill-top">
+            <span class="skill-badge mono">RUNTIME</span>
+            <span class="skill-cat mono">Backend</span>
+          </div>
+          <h4>Node.js</h4>
+          <p>Server-side JavaScript, REST API fundamentals &amp; npm ecosystem.</p>
+        </article>
+
+        <article class="skill-card bento-card reveal" data-category="backend">
+          <div class="skill-top">
+            <span class="skill-badge mono">NoSQL</span>
+            <span class="skill-cat mono">Database</span>
+          </div>
+          <h4>MongoDB</h4>
+          <p>Document data modeling, CRUD operations &amp; flexible JSON schemas.</p>
+        </article>
+
+        <article class="skill-card bento-card reveal" data-category="tools">
+          <div class="skill-top">
+            <span class="skill-badge mono">VCS</span>
+            <span class="skill-cat mono">Workflow</span>
+          </div>
+          <h4>Git &amp; GitHub</h4>
+          <p>Version control, clean commits, repository hosting &amp; GitHub Pages.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE -->
+    <section id="projects" class="section">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker mono">03 // BUILDS</p>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <a class="section-link mono" id="allReposLink" href="https://github.com/rohitbth732285-droid" target="_blank" rel="noopener noreferrer">
+          github.com/rohitbth732285-droid ↗
+        </a>
+      </div>
+
+      <div class="projects-layout">
+        <!-- Featured Project provided by Rohit -->
+        <article class="bento-card featured-project reveal">
+          <div class="project-preview-bar mono">
+            <span>● FEATURED BUILD</span>
+            <span>index.html • styles.css • script.js</span>
+          </div>
+          <div class="project-content">
+            <div class="project-main">
+              <h3>My Portfolio</h3>
+              <p class="project-desc">
+                Personal About Me Portfolio — designed with an Interactive Terminal + Bento Grid interface, live visitor handshake telemetry, responsive layout across mobile &amp; desktop, and direct Telegram notification integration.
+              </p>
+              <div class="tech-pills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>GitHub Pages</span>
+              </div>
+            </div>
+            <div class="project-actions">
+              <a class="btn btn-primary" href="https://github.com/rohitbth732285-droid/portfolio" target="_blank" rel="noopener noreferrer">
+                View GitHub ↗
+              </a>
+              <button class="btn btn-ghost" type="button" data-open-terminal="projects">
+                Inspect in Terminal
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dynamic GitHub Public Repositories Feed -->
+        <div class="repos-grid" id="githubReposGrid">
+          <article class="bento-card repo-skeleton reveal">
+            <p class="mono muted">Fetching public repositories from GitHub (@rohitbth732285-droid)...</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT & DIRECT TELEGRAM MESSAGE -->
+    <section id="connect" class="section">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker mono">04 // HANDSHAKE</p>
+          <h2 class="section-title">Connect With Rohit</h2>
+        </div>
+        <span class="section-hint mono">Instant Telegram Delivery</span>
+      </div>
+
+      <div class="connect-grid">
+        <!-- Social & Contact Bento -->
+        <article class="bento-card social-card reveal">
+          <h3>Direct Channels</h3>
+          <p class="card-text">
+            Looking for a dedicated Frontend Web Developer (Fresher) or want to collaborate on a project? Reach out anytime!
+          </p>
+
+          <div class="social-list">
+            <a class="social-item" href="mailto:rohitbth732285@gmail.com">
+              <div>
+                <span class="social-label mono">EMAIL</span>
+                <span class="social-val">rohitbth732285@gmail.com</span>
+              </div>
+              <span class="social-arrow">↗</span>
+            </a>
+
+            <a class="social-item" id="githubSocialLink" href="https://github.com/rohitbth732285-droid" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="social-label mono">GITHUB</span>
+                <span class="social-val">rohitbth732285-droid</span>
+              </div>
+              <span class="social-arrow">↗</span>
+            </a>
+
+            <a class="social-item" id="instagramSocialLink" href="https://instagram.com/rohit.dynasty_" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="social-label mono">INSTAGRAM</span>
+                <span class="social-val">@rohit.dynasty_</span>
+              </div>
+              <span class="social-arrow">↗</span>
+            </a>
+
+            <a class="social-item" id="linkedinSocialLink" href="#connect" data-linkedin-pending="true">
+              <div>
+                <span class="social-label mono">LINKEDIN</span>
+                <span class="social-val" id="linkedinValue">Rohit Kumar (URL pending)</span>
+              </div>
+              <span class="social-arrow" id="linkedinArrow">⋯</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Direct Message + Location + Name Form -->
+        <article class="bento-card contact-card reveal">
+          <h3>Send Details to Rohit</h3>
+          <p class="card-text">
+            Drop your name &amp; message below — it pings Rohit's Telegram immediately along with your visit details.
+          </p>
+
+          <form id="contactForm" class="contact-form">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cName">Your Name *</label>
+                <input id="cName" name="name" type="text" required placeholder="e.g. Ankit Sharma" />
+              </div>
+              <div class="field">
+                <label for="cRole">You are a</label>
+                <select id="cRole" name="role">
+                  <option value="Recruiter / HR">Recruiter / HR</option>
+                  <option value="Developer / Peer">Developer / Peer</option>
+                  <option value="Client / Founder">Client / Founder</option>
+                  <option value="Friend / Visitor">Friend / Visitor</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cContact">Email / Phone / Handle</label>
+                <input id="cContact" name="contact" type="text" placeholder="email@company.com or @handle" />
+              </div>
+              <div class="field">
+                <label for="cCompany">Company / City (Optional)</label>
+                <input id="cCompany" name="company" type="text" placeholder="e.g. TechCorp / Delhi" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cMessage">Message *</label>
+              <textarea id="cMessage" name="message" rows="3" required placeholder="Hi Rohit, visited your portfolio and wanted to connect regarding..."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="button" class="btn btn-ghost btn-sm" id="contactGeoBtn">
+                📍 Attach Precise Location
+              </button>
+              <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+                Send to Telegram ↗
+              </button>
+            </div>
+            <p class="form-note mono" id="contactGeoStatus">Approx city/country is auto-included; precise GPS only if you click above.</p>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="mono">Built by <strong>ROHIT KUMAR</strong> • West Champaran, Bihar, India</p>
+      <p class="mono muted">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> for Command Palette</p>
+    </div>
+  </footer>
+
+  <!-- VISITOR CHECK-IN MODAL -->
+  <div class="modal-backdrop" id="checkinModal" hidden aria-hidden="true">
+    <div class="modal-dialog bento-card" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
+      <div class="modal-head">
+        <div>
+          <span class="mono modal-kicker">VISITOR HANDSHAKE // TELEGRAM PING</span>
+          <h3 id="checkinTitle">Hey! Who's visiting Rohit's Portfolio?</h3>
+        </div>
+        <button class="modal-close" id="closeCheckinBtn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <p class="card-text">
+        Introduce yourself in 10 seconds so Rohit knows who stopped by! Your name &amp; visit location go straight to his Telegram.
+      </p>
+
+      <form id="checkinForm" class="contact-form">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="mName">Your Name *</label>
+            <input id="mName" name="name" type="text" required placeholder="Enter your name" />
+          </div>
+          <div class="field">
+            <label for="mRole">Role</label>
+            <select id="mRole" name="role">
+              <option value="Recruiter / Hiring">Recruiter / Hiring</option>
+              <option value="Developer">Developer</option>
+              <option value="Client">Client</option>
+              <option value="Friend / Visitor">Friend / Visitor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mContact">Email / LinkedIn / Phone (Optional)</label>
+          <input id="mContact" name="contact" type="text" placeholder="How can Rohit reach back?" />
+        </div>
+
+        <div class="field">
+          <label for="mMessage">Quick Note (Optional)</label>
+          <input id="mMessage" name="message" type="text" placeholder="Loved your portfolio! / Hiring for frontend..." />
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-ghost btn-sm" id="modalGeoBtn">
+            📍 Share Exact Location
+          </button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost btn-sm" id="skipCheckinBtn">Maybe Later</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="modalSubmitBtn">Check In ↗</button>
+          </div>
+        </div>
+        <p class="form-note mono" id="modalGeoStatus">Detected approx: <span id="modalApproxLoc">Detecting...</span></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdPalette" hidden aria-hidden="true">
+    <div class="cmd-box bento-card" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-search-wrap">
+        <span class="mono cmd-prefix">&gt;_</span>
+        <input id="cmdSearchInput" type="text" placeholder="Type a command or jump to section..." autocomplete="off" />
+        <button class="cmd-esc mono" id="closeCmdBtn" type="button">ESC</button>
+      </div>
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

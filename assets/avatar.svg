@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="60" y1="40" x2="340" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" rx="32" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="175" r="165" fill="url(#glow)"/>
+
+  <!-- Subtle tech grid -->
+  <g opacity="0.12" stroke="#38bdf8" stroke-width="1">
+    <path d="M0 80H400M0 160H400M0 240H400M0 320H400"/>
+    <path d="M80 0V400M160 0V400M240 0V400M320 0V400"/>
+  </g>
+
+  <!-- Outer cyber ring -->
+  <circle cx="200" cy="170" r="112" stroke="url(#accentGrad)" stroke-width="2" stroke-dasharray="10 8" opacity="0.6"/>
+
+  <!-- Stylized developer silhouette -->
+  <circle cx="200" cy="148" r="52" fill="#1e293b" stroke="url(#accentGrad)" stroke-width="2.5"/>
+  <path d="M108 320C108 264 148 226 200 226C252 226 292 264 292 320" fill="#1e293b" stroke="url(#accentGrad)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Monogram RK -->
+  <text x="200" y="162" text-anchor="middle" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="38" font-weight="700" letter-spacing="2">RK</text>
+
+  <!-- Code badge -->
+  <rect x="132" y="294" width="136" height="34" rx="17" fill="#0b1120" stroke="#22d3ee" stroke-opacity="0.5"/>
+  <text x="200" y="316" text-anchor="middle" fill="#22d3ee" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="600">&lt;FrontendDev /&gt;</text>
+</svg>
