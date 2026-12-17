@@ -19,8 +19,8 @@
  * 8. Paste that URL into `telegramRelayUrl` inside `config.js`.
  */
 
-const BOT_TOKEN = "YOUR_BOT_TOKEN";
-const CHAT_ID = "YOUR_CHAT_ID";
+const BOT_TOKEN = "9022540121:AAFRlfMUkKzmSbROR3EMKVrHXA6-pCol-dk";
+const CHAT_ID = "9022540121";
 
 function doPost(e) {
   try {
