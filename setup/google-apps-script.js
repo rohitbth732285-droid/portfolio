@@ -1,22 +1,5 @@
 /**
  * Google Apps Script — Secure Telegram Relay for Rohit Kumar's Portfolio
- *
- * WHY USE THIS?
- * Putting your Telegram Bot Token directly in frontend JavaScript on GitHub
- * exposes it to the public. Hosting this tiny script on Google Apps Script
- * keeps your Bot Token 100% secret while giving you instant Telegram alerts!
- *
- * SETUP (Takes ~2 minutes, 100% FREE):
- * 1. Open Telegram -> search @BotFather -> send /newbot -> copy your BOT_TOKEN.
- * 2. Search @userinfobot on Telegram -> press Start -> copy your numeric CHAT_ID.
- * 3. Go to https://script.google.com -> Click "New project".
- * 4. Delete existing code and paste this entire file.
- * 5. Replace YOUR_BOT_TOKEN and YOUR_CHAT_ID below.
- * 6. Click "Deploy" -> "New deployment" -> Type: "Web app".
- *    - Execute as: "Me"
- *    - Who has access: "Anyone"
- * 7. Authorize permissions -> Copy the Web App URL (ends with /exec).
- * 8. Paste that URL into `telegramRelayUrl` inside `config.js`.
  */
 
 const BOT_TOKEN = "9022540121:AAFRlfMUkKzmSbROR3EMKVrHXA6-pCol-dk";
@@ -85,18 +68,47 @@ function doPost(e) {
 
     return ContentService.createTextOutput(
       JSON.stringify({ ok: true, message: "Delivered to Telegram" })
-    ).setMimeType(ContentService.MimeType.JSON);
+    )
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders({
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      });
+
   } catch (err) {
     return ContentService.createTextOutput(
       JSON.stringify({ ok: false, error: String(err) })
-    ).setMimeType(ContentService.MimeType.JSON);
+    )
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeaders({
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      });
   }
 }
 
 function doGet() {
   return ContentService.createTextOutput(
     JSON.stringify({ status: "Rohit Portfolio Telegram Relay is active." })
-  ).setMimeType(ContentService.MimeType.JSON);
+  )
+    .setMimeType(ContentService.MimeType.JSON)
+    .setHeaders({
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    });
+}
+
+function doOptions(e) {
+  return ContentService.createTextOutput("")
+    .setMimeType(ContentService.MimeType.TEXT)
+    .setHeaders({
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    });
 }
 
 function sendToTelegram(text) {
@@ -119,15 +131,4 @@ function sendToTelegram(text) {
 function safe(val) {
   if (!val) return "Not provided";
   return String(val).replace(/([*_`\[])/g, "\\$1");
-}
-
-
-function doOptions(e) {
-  return ContentService.createTextOutput('')
-    .setMimeType(ContentService.MimeType.TEXT)
-    .setHeaders({
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
-    });
 }
