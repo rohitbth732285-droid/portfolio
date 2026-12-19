@@ -120,3 +120,14 @@ function safe(val) {
   if (!val) return "Not provided";
   return String(val).replace(/([*_`\[])/g, "\\$1");
 }
+
+
+function doOptions(e) {
+  return ContentService.createTextOutput('')
+    .setMimeType(ContentService.MimeType.TEXT)
+    .setHeaders({
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type'
+    });
+}
