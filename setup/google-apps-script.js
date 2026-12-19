@@ -1,11 +1,5 @@
-/**
- * Google Apps Script — Secure Telegram Relay for Rohit Kumar's Portfolio
- */
-
 const BOT_TOKEN = "9022540121:AAFRlfMUkKzmSbROR3EMKVrHXA6-pCol-dk";
 const CHAT_ID = "6279837703";
-const ALSO_SEND_GMAIL = true;
-const GMAIL_TO = "rohitbth732285@gmail.com";
 
 function doPost(e) {
   try {
@@ -16,119 +10,52 @@ function doPost(e) {
 
     if (data.type === "visit") {
       text = [
-        "👀 *New Portfolio Visit!*",
+        "👀 New Portfolio Visit!",
         "",
-        `📍 *Approx Location:* ${safe(data.location)}`,
-        `🌐 *IP / ISP:* ${safe(data.ip)} (${safe(data.isp)})`,
-        `💻 *Device / OS:* ${safe(data.device)}`,
-        `🧭 *Browser:* ${safe(data.browser)}`,
-        `📐 *Screen:* ${safe(data.screen)}`,
-        `🔗 *Referrer:* ${safe(data.referrer)}`,
-        `🕒 *Time (IST):* ${safe(data.timestamp)}`,
+        "Location: " + (data.location || "Not provided"),
+        "IP: " + (data.ip || "Not provided"),
+        "Device: " + (data.device || "Not provided"),
+        "Browser: " + (data.browser || "Not provided"),
+        "Time: " + (data.timestamp || "Not provided"),
       ].join("\n");
-    } else if (data.type === "checkin" || data.type === "contact") {
-      const heading =
-        data.type === "checkin"
-          ? "🤝 *Visitor Checked In (Name & Details)!*"
-          : "📩 *New Portfolio Message!*";
-
-      const lines = [
-        heading,
-        "",
-        `👤 *Name:* ${safe(data.name)}`,
-        `🏷️ *Role / Type:* ${safe(data.role)}`,
-        `📧 *Contact / Email:* ${safe(data.contact)}`,
-        `🏢 *Company / Org:* ${safe(data.company)}`,
-        `💬 *Message:* ${safe(data.message)}`,
-        `📍 *Location:* ${safe(data.location)}`,
-      ];
-
-      if (data.mapsUrl) {
-        lines.push(`🗺️ *Maps Link:* ${data.mapsUrl}`);
-      }
-
-      lines.push(
-        `💻 *Device:* ${safe(data.device)}`,
-        `🕒 *Time (IST):* ${safe(data.timestamp)}`
-      );
-
-      text = lines.join("\n");
     } else {
-      text = `🔔 *Portfolio Event:*\n\`\`\`\n${JSON.stringify(data, null, 2)}\n\`\`\``;
+      text = [
+        "📩 New Portfolio Message!",
+        "",
+        "Name: " + (data.name || "Not provided"),
+        "Role: " + (data.role || "Not provided"),
+        "Contact: " + (data.contact || "Not provided"),
+        "Company: " + (data.company || "Not provided"),
+        "Message: " + (data.message || "Not provided"),
+        "Location: " + (data.location || "Not provided"),
+        "Device: " + (data.device || "Not provided"),
+        "Time: " + (data.timestamp || "Not provided"),
+      ].join("\n");
     }
 
-    if (BOT_TOKEN && BOT_TOKEN !== "YOUR_BOT_TOKEN" && CHAT_ID && CHAT_ID !== "YOUR_CHAT_ID") {
-      sendToTelegram(text);
-    }
+    const url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+    UrlFetchApp.fetch(url, {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: text,
+      }),
+    });
 
-    if (ALSO_SEND_GMAIL && GMAIL_TO && (data.type === "checkin" || data.type === "contact")) {
-      const subject = `Portfolio ${data.type === "checkin" ? "Visitor Check-In" : "Message"}: ${data.name || "Visitor"}`;
-      MailApp.sendEmail(GMAIL_TO, subject, text.replace(/[*_`]/g, ""));
-    }
-
-    return ContentService.createTextOutput(
-      JSON.stringify({ ok: true, message: "Delivered to Telegram" })
-    )
-      .setMimeType(ContentService.MimeType.JSON)
-      .setHeaders({
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type"
-      });
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
 
   } catch (err) {
-    return ContentService.createTextOutput(
-      JSON.stringify({ ok: false, error: String(err) })
-    )
-      .setMimeType(ContentService.MimeType.JSON)
-      .setHeaders({
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type"
-      });
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }
 
 function doGet() {
-  return ContentService.createTextOutput(
-    JSON.stringify({ status: "Rohit Portfolio Telegram Relay is active." })
-  )
-    .setMimeType(ContentService.MimeType.JSON)
-    .setHeaders({
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
-    });
-}
-
-function doOptions(e) {
-  return ContentService.createTextOutput("")
-    .setMimeType(ContentService.MimeType.TEXT)
-    .setHeaders({
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
-    });
-}
-
-function sendToTelegram(text) {
-  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-  const payload = {
-    chat_id: CHAT_ID,
-    text: text,
-    parse_mode: "Markdown",
-    disable_web_page_preview: true,
-  };
-
-  UrlFetchApp.fetch(url, {
-    method: "post",
-    contentType: "application/json",
-    payload: JSON.stringify(payload),
-    muteHttpExceptions: true,
-  });
-}
-
-function safe(val) {
-  if (!val) return "Not provided";
-  return String(val).replace(/([*_`\[])/g, "\\$1");
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "Relay active" }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
