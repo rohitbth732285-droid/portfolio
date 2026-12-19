@@ -557,10 +557,10 @@
     if (relayUrl) {
   try {
     const res = await fetch(relayUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+  method: "POST",
+  headers: { "Content-Type": "text/plain;charset=utf-8" },
+  body: JSON.stringify(payload),
+});
     const data = await res.json().catch(() => ({}));
     if (!data.ok) throw new Error("Relay failed");
     return { sent: true, via: "telegram" };
