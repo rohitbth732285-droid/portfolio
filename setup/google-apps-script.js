@@ -20,7 +20,9 @@
  */
 
 const BOT_TOKEN = "9022540121:AAFRlfMUkKzmSbROR3EMKVrHXA6-pCol-dk";
-const CHAT_ID = "9022540121";
+const CHAT_ID = "6279837703";
+const ALSO_SEND_GMAIL = true;
+const GMAIL_TO = "rohitbth732285@gmail.com";
 
 function doPost(e) {
   try {
@@ -72,7 +74,14 @@ function doPost(e) {
       text = `🔔 *Portfolio Event:*\n\`\`\`\n${JSON.stringify(data, null, 2)}\n\`\`\``;
     }
 
-    sendToTelegram(text);
+    if (BOT_TOKEN && BOT_TOKEN !== "YOUR_BOT_TOKEN" && CHAT_ID && CHAT_ID !== "YOUR_CHAT_ID") {
+      sendToTelegram(text);
+    }
+
+    if (ALSO_SEND_GMAIL && GMAIL_TO && (data.type === "checkin" || data.type === "contact")) {
+      const subject = `Portfolio ${data.type === "checkin" ? "Visitor Check-In" : "Message"}: ${data.name || "Visitor"}`;
+      MailApp.sendEmail(GMAIL_TO, subject, text.replace(/[*_`]/g, ""));
+    }
 
     return ContentService.createTextOutput(
       JSON.stringify({ ok: true, message: "Delivered to Telegram" })
