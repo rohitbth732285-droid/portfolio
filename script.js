@@ -555,25 +555,60 @@
     const relayUrl = (cfg.telegramRelayUrl || "").trim();
 
     if (relayUrl) {
+  try {
+    const res = await fetch(relayUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!data.ok) throw new Error("Relay failed");
+    return { sent: true, via: "telegram" };
+  } catch (err) {
+    console.warn("Telegram relay request failed:", err);
+    return { sent: false, error: true };
+  }
+}
+
+    // Option B: Web3Forms (fast, zero-524, public access_key safe on GitHub)
+    const w3fKey = (cfg.web3formsAccessKey || "").trim();
+    if (w3fKey && (payload.type === "checkin" || payload.type === "contact")) {
       try {
-        await fetch(relayUrl, {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: w3fKey,
+            subject: `Portfolio ${payload.type === "checkin" ? "Visitor Check-In" : "Message"}: ${payload.name}`,
+            from_name: payload.name,
+            name: payload.name,
+            role: payload.role,
+            contact: payload.contact,
+            company: payload.company,
+            message: payload.message,
+            location: payload.location,
+            maps_link: payload.mapsUrl || "Not shared",
+            device: payload.device,
+            time_ist: payload.timestamp,
+          }),
         });
-        return { sent: true, via: "telegram" };
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms error");
+        return { sent: true, via: "email" };
       } catch (err) {
-        console.warn("Telegram relay request failed:", err);
+        console.warn("Web3Forms request failed:", err);
         return { sent: false, error: true };
       }
     }
 
-    // Zero-secret Email Fallback for Check-In & Contact submissions when Telegram URL isn't set yet
+    // Zero-secret Email Fallback (FormSubmit) for Check-In & Contact submissions when neither Telegram nor Web3Forms is set
     if (cfg.enableEmailFallback !== false && (payload.type === "checkin" || payload.type === "contact")) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 45000);
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`, {
           method: "POST",
+          signal: controller.signal,
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
@@ -592,11 +627,22 @@
             Time_IST: payload.timestamp,
           }),
         });
-        if (!res.ok) throw new Error("Email fallback HTTP error");
+        clearTimeout(timeoutId);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || "Email fallback HTTP error");
+        const ok = data.success === true || data.success === "true";
+        if (!ok) {
+          const msg = String(data.message || "");
+          if (/activat/i.test(msg)) {
+            return { sent: false, needsActivation: true, message: msg };
+          }
+          throw new Error(msg || "FormSubmit rejected submission");
+        }
         return { sent: true, via: "email" };
       } catch (err) {
+        clearTimeout(timeoutId);
         console.warn("Email fallback failed:", err);
-        return { sent: false, error: true };
+        return { sent: false, error: true, isTimeout: err?.name === "AbortError" };
       }
     }
 
@@ -737,6 +783,20 @@
     submitBtn.disabled = false;
     submitBtn.textContent = origText;
 
+    if (result.needsActivation) {
+      showToast("1-time activation pending: Rohit, open Gmail & click 'Activate Form'!");
+      return;
+    }
+
+    if (result.error) {
+      showToast(
+        result.isTimeout
+          ? "Server took too long. Please retry or email rohitbth732285@gmail.com directly."
+          : "Network error while sending. Check internet or relay URL."
+      );
+      return;
+    }
+
     setStore("session", "rk_checked_in", "1");
     const visStatus = $("#visStatus");
     if (visStatus) visStatus.textContent = `Checked in as ${name} ✓`;
@@ -748,8 +808,6 @@
 
     if (result.demo) {
       showToast(`Thanks ${name}! (Demo mode — add Telegram URL in config.js to receive live alerts)`);
-    } else if (result.error) {
-      showToast("Network error while sending. Check internet or relay URL.");
     } else if (result.via === "email") {
       showToast(`Thanks ${name}! Details sent to Rohit's Email ✓`);
     } else {
